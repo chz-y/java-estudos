@@ -23,7 +23,7 @@ public class NumberStats {
         return sum;
     }
 
-    public double avarage() {
+    public double average() {
         return (double) sum() / numbers.size();
     }
 
@@ -39,16 +39,16 @@ public class NumberStats {
     }
 
     public int countEven() {
-        for (Integer n : numbers) {
-            if (n % 2 == 0) {
-                evens.add(n);
-            }
-        }
-
         return getEvens().size();
     }
 
     public List<Integer> getEvens() {
-        return List.copyOf(evens);
+        List<Integer> evens = new ArrayList<>(); // lista nova a cada chamada
+        for (int n : numbers) {
+            if (n % 2 == 0) {
+                evens.add(n);
+            }
+        }
+        return evens;
     }
 }
