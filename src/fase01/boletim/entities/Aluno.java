@@ -1,17 +1,16 @@
 package fase01.boletim.entities;
 
-import java.lang.reflect.Array;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.Arrays;
 
-public class Boletim {
+public class Aluno {
 
     // atributos
+    String nome;
     double notaMatematica;
     double notaFisica;
 
     // construtor
-    public Boletim() {
+    public Aluno() {
 
     }
 
@@ -24,6 +23,10 @@ public class Boletim {
         return notaFisica;
     }
 
+    public String getNome() {
+        return nome;
+    }
+
     public void setNotaMatematica(double nota) {
         this.notaMatematica = nota;
     }
@@ -32,8 +35,65 @@ public class Boletim {
         this.notaFisica = nota;
     }
 
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
 
     // métodos
+    public static boolean validarNota(double nota) {
+        return nota >= 0 && nota <= 10;
+    }
 
+    public String mostrarNotas() {
+        double[] notas = {notaMatematica, notaFisica};
+        return Arrays.toString(Arrays.stream(notas).sorted().toArray());
+    }
+
+    public String maiorNota() {
+        if (notaFisica > notaMatematica) {
+            return "Física";
+        }
+
+        else if (notaMatematica > notaFisica) {
+            return "Matemática";
+        }
+
+        else {
+            return "Ambas";
+        }
+    }
+
+    public String menorNota() {
+        if (notaFisica > notaMatematica) {
+            return "Matemática";
+        }
+
+        else if (notaMatematica > notaFisica) {
+            return "Física";
+        }
+
+        else {
+            return "Ambas";
+        }
+    }
+
+    public double media() {
+        return (notaMatematica + notaFisica) / 2;
+    }
+
+    public String rankingMedia() {
+        double media = media();
+
+        String rankMedia = switch ((int) media) {
+            case 10, 9 -> "A";
+            case 8, 7 -> "B";
+            case 6, 5 -> "C";
+            default -> "D";
+        };
+
+        return rankMedia;
+
+    }
 
 }
