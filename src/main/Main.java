@@ -35,7 +35,7 @@ public class Main {
 
         System.out.printf("1) Média - %.1f", num.average());
         System.out.printf("%n2) Soma - %d", num.sum());
-        System.out.printf("%n3) Maior números - %d", num.maxNum());
+        System.out.printf("%n3) Maior número - %d", num.maxNum());
         System.out.printf("%n4) Número de pares - %d", num.countEven());
 
         System.out.println("\n5) Pares:");
