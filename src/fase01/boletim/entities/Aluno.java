@@ -1,6 +1,7 @@
 package fase01.boletim.entities;
 
 import java.util.Arrays;
+import java.util.Scanner;
 
 public class Aluno {
 
@@ -93,7 +94,6 @@ public class Aluno {
         };
 
         return rankMedia;
-
     }
 
 }

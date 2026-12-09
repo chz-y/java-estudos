@@ -1,6 +1,7 @@
 package fase01.boletim.program;
 
 import java.util.ArrayList;
+import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Scanner;
 import fase01.boletim.entities.Aluno;
@@ -20,29 +21,8 @@ public class Main {
             String nome = sc.nextLine();
             aluno.setNome(nome);
 
-            System.out.print("Nota de matemática: ");
-            double notaMatematica = sc.nextDouble();
-            boolean validar = aluno.validarNota(notaMatematica);
-
-            while (!validar) {
-                System.out.println("Nota inválida! Use o intervalo de 0 à 10...");
-
-                System.out.print("Nota de matemática: ");
-                notaMatematica = sc.nextDouble();
-                validar = aluno.validarNota(notaMatematica);
-            }
-
-            System.out.print("Nota de física: ");
-            double notaFisica = sc.nextDouble();
-            validar = aluno.validarNota(notaFisica);
-
-            while (!validar) {
-                System.out.println("Nota inválida! Use o intervalo de 0 à 10...");
-
-                System.out.print("Nota de física: ");
-                notaFisica = sc.nextDouble();
-                validar = aluno.validarNota(notaFisica);
-            }
+            double notaMatematica = lerNota(sc, "matemática");
+            double notaFisica = lerNota(sc, "física");
 
             sc.nextLine();
             aluno.setNotaMatematica(notaMatematica);
@@ -76,6 +56,27 @@ public class Main {
 
         else {
             System.out.println("Aluno não encontrado...");
+        }
+    }
+
+    static double lerNota(Scanner sc, String materia) {
+        while (true) {
+            System.out.print("Nota de " + materia + ": ");
+
+            try {
+                double nota = sc.nextDouble();
+
+                if (Aluno.validarNota(nota)) {
+                    return nota;
+                }
+
+                System.out.println("Nota inválida! Use o intervalo de 0 a 10.");
+            }
+
+            catch (InputMismatchException e) {
+                System.out.println("Digite apenas números.");
+                sc.nextLine();
+            }
         }
     }
 }
