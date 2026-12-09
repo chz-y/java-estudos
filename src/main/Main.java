@@ -31,7 +31,7 @@ public class Main {
         }
 
         // Output terminal
-        System.out.println("\n======================= RESULTADOS =======================");
+        System.out.println("\n==== RESULTADOS (A) ====");
 
         System.out.printf("1) Média - %.1f", num.average());
         System.out.printf("%n2) Soma - %d", num.sum());
