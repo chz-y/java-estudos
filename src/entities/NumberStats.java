@@ -7,7 +7,6 @@ public class NumberStats {
 
     // attributes
     private List<Integer> numbers = new ArrayList<>();
-    private List<Integer> evens = new ArrayList<>();
 
     // methods
     public void addNumbers(int num) {
