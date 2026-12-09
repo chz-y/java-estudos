@@ -1,6 +1,4 @@
-package main;
-
-import entities.NumberStats;
+package fase01.diagnostico;
 
 import java.util.InputMismatchException;
 import java.util.Scanner;

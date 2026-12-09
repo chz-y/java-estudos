@@ -1,4 +1,4 @@
-package entities;
+package fase01.diagnostico;
 
 import java.util.ArrayList;
 import java.util.List;
