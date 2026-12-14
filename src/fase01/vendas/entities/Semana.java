@@ -1,16 +1,18 @@
 package fase01.vendas.entities;
 
+import java.util.Arrays;
+
 public class Semana {
     private String[] dias = {"Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"};
 
     private double[] valorVendidoPorDia = new double[dias.length];
 
     public String[] mostrarDias() {
-        return dias;
+        return Arrays.copyOf(dias, dias.length);
     }
 
     public double[] mostrarValorVendido() {
-        return valorVendidoPorDia;
+        return Arrays.copyOf(valorVendidoPorDia, valorVendidoPorDia.length);
     }
 
     public void addValorVendido(double valor, int indice) {
