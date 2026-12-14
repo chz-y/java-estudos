@@ -8,7 +8,7 @@ public class Semana {
     private double[] valorVendidoPorDia = new double[dias.length];
 
     public String[] mostrarDias() {
-        return dias;
+        return Arrays.copyOf(dias, dias.length);
     }
 
     public double[] mostrarValorVendido() {
