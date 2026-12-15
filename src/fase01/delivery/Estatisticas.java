@@ -2,102 +2,69 @@ package fase01.delivery;
 
 import java.util.Arrays;
 
+/**
+ * Cálculos sobre os tempos de entrega.
+ *
+ * Classe utilitária, como Math e Arrays: só métodos static que RECEBEM dados
+ * e DEVOLVEM resultados (return). Ela nunca imprime nada e nunca lê do teclado:
+ * essa conversa com o usuário é responsabilidade do Main.
+ */
 public class Estatisticas {
 
-    public static void entregasEmOrdem(int[] entregas) {
-
-        System.out.printf("\n1) Entregas em ordem: %s", Arrays.toString(entregas));
-
+    // Construtor privado: impede que alguém faça "new Estatisticas()".
+    // Não faz sentido criar um objeto desta classe, ela só agrupa cálculos.
+    private Estatisticas() {
     }
 
-    public static void maisRapidaParaMaisLenta(int[] entregas) {
-        int[] copiaEntregas = entregas.clone();
-        Arrays.sort(copiaEntregas);
-
-        System.out.printf("\n2) Mais rápido para o mais lento: %s", Arrays.toString(copiaEntregas));
+    /**
+     * Devolve uma CÓPIA ordenada do menor para o maior.
+     * O array recebido não é alterado (Arrays.sort mexe só na cópia).
+     */
+    public static int[] ordenada(int[] tempos) {
+        int[] copia = Arrays.copyOf(tempos, tempos.length);
+        Arrays.sort(copia);
+        return copia;
     }
 
-    public static void entregaMaisRapidaMaisLenta(int[] entregas) {
-        int maisRapida = entregas[0];
-        int maisLenta = entregas[0];
-
-        for (int e : entregas) {
-            if (e > maisLenta) {
-                maisLenta = e;
-            }
-
-            else if (e < maisRapida) {
-                maisRapida = e;
-            }
+    /** Média simples. A ordem dos elementos não importa aqui. */
+    public static double media(int[] tempos) {
+        int soma = 0;
+        for (int t : tempos) {
+            soma += t;
         }
-
-        System.out.printf("\n3) Entrega mais rápida: %d min", maisRapida);
-        System.out.printf("\n4) Entrega mais lenta: %d min", maisLenta);
+        return (double) soma / tempos.length;
     }
 
-    public static void media(int[] entregas) {
-        int sum = 0;
-        int tamanho = entregas.length;
+    /**
+     * Valor do meio. ATENÇÃO: espera o array JÁ ORDENADO.
+     *   ímpar, ex. 7 elementos: meio = 7 / 2 = 3 → o elemento de índice 3
+     *   par,   ex. 4 elementos: meio = 4 / 2 = 2 → média dos índices 1 e 2
+     */
+    public static double mediana(int[] ordenados) {
+        int meio = ordenados.length / 2;
 
-        for (int e : entregas) {
-            sum += e;
+        if (ordenados.length % 2 == 1) {
+            return ordenados[meio];
         }
 
-        double media = (double) sum / tamanho;
-
-        System.out.printf("\n5) Tempo médio de entrega: %.1f min", media);
+        // 2.0 (e não 2) força a divisão com casas decimais: (20 + 30) / 2.0 = 25.0
+        return (ordenados[meio - 1] + ordenados[meio]) / 2.0;
     }
 
-    public static void mediana(int[] entregas, int qtd) {
-        double mediana;
-        int indice = (qtd - 1) / 2;
+    /**
+     * As 'quantidade' maiores, da maior para a menor. ATENÇÃO: espera o array JÁ ORDENADO.
+     * Se existirem menos elementos que 'quantidade', devolve todos (sem inventar zeros).
+     */
+    public static int[] maisLentas(int[] ordenados, int quantidade) {
+        // Com 2 entregas e quantidade 3, o resultado tem só 2 posições.
+        int tamanho = Math.min(quantidade, ordenados.length);
+        int[] resultado = new int[tamanho];
 
-        if (qtd % 2 == 0) {
-            int indice1 = indice;
-            int indice2 = indice + 1;
-
-            mediana = (double) (entregas[indice1] + entregas[indice2]) / 2;
+        // O array está ordenado, então as maiores estão no FIM: percorremos de trás para frente.
+        for (int i = 0; i < tamanho; i++) {
+            resultado[i] = ordenados[ordenados.length - 1 - i];
         }
 
-        else {
-            mediana = entregas[indice];
-        }
-
-        System.out.printf("\n6) Mediana: %.1f min", mediana);
-    }
-
-    public static void tresMaisLentas(int[] entregas) {
-        int[] maisLentas = new int[3];
-        int[] usados = {-1, -1, -1};
-
-        for (int i = 0; i < maisLentas.length; i++) {
-
-            int maisLenta = 0;
-            int indiceMaisLenta = -1;
-
-            for (int j = 0; j < entregas.length; j++) {
-                if (entregas[j] > maisLenta && !contem(usados, j)) {
-                    maisLenta = entregas[j];
-                    indiceMaisLenta = j;
-                }
-            }
-
-            usados[i] = indiceMaisLenta;
-            maisLentas[i] = maisLenta;
-        }
-
-        System.out.printf("\n7) Três mais lentas: %d, %d e %d", maisLentas[0], maisLentas[1], maisLentas[2]);
-    }
-
-    public static boolean contem(int[] lista, int num) {
-        boolean contem = false;
-
-        for (int i : lista) {
-            if (num == i) {
-                contem = true;
-            }
-        }
-
-        return contem;
+        return resultado;
     }
 }
